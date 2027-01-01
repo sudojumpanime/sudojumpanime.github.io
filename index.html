@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sudo_Rogue</title>
+<meta name="description" content="Sudo_Rogue, self-taught solo developer. Projects and stack.">
+<style>
+:root{--bg:#0b0a12;--card:#15121f;--line:#2b2440;--text:#ece8f6;--dim:#9d95b5;--accent:#c084fc;--red:#ff5d73}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:0 16px}
+.mono,h2,.tag,.btn{font-family:ui-monospace,"JetBrains Mono",monospace}
+header{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
+.torii{width:min(260px,60vw);color:var(--red);filter:drop-shadow(0 0 24px #ff5d7355);margin-bottom:28px}
+h1{font-size:clamp(2.6rem,11vw,5.5rem);line-height:1.1;background:linear-gradient(100deg,#fff,var(--accent),#6e40c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+#typed{color:var(--accent);min-height:1.6em;margin-top:8px}
+#typed::after{content:"▌";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btn{display:inline-block;margin-top:28px;padding:10px 22px;border:1px solid var(--accent);border-radius:8px;color:var(--text);text-decoration:none}
+.btn:hover,.btn:focus-visible{background:var(--accent);color:var(--bg)}
+section{padding:48px 0}
+h2{font-size:1.2rem;color:var(--accent);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card,pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card{transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card p{color:var(--dim);margin:6px 0 14px}
+.card a{color:var(--accent)}
+.tag{display:inline-block;font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:0 4px 4px 0}
+pre{overflow-x:auto;white-space:pre-wrap;font-size:.9rem}
+footer{text-align:center;color:var(--dim);padding:40px 0}
+footer button{background:none;border:0;color:var(--dim);cursor:pointer;font:inherit}
+#secret{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <svg class="torii" viewBox="0 0 200 140" fill="currentColor" aria-hidden="true">
+    <path d="M6 14Q100 34 194 14L190 32Q100 48 10 32Z"/><path d="M28 60h144v11H28z"/><path d="M94 40h12v22H94z"/><path d="M48 38h15l-4 100H43zM137 38h15l5 100h-16z"/>
+  </svg>
+  <h1>Sudo_Rogue</h1>
+  <p id="typed" class="mono" aria-label="self-taught solo developer"></p>
+  <a class="btn" href="#projects">$ ls ./projects</a>
+</header>
+
+<section>
+  <h2>&gt; whoami</h2>
+  <pre>status   : BCA student, self-taught solo developer
+mindset  : ethical builder, turns ideas into real things
+rules    : zero-cost, privacy-first, ship it
+offline  : gaming, music, photography, reading, travel</pre>
+</section>
+
+<section id="projects">
+  <h2>&gt; ls ./projects</h2>
+  <div class="grid">
+    <article class="card"><h3>🧰 SudoRogue Toolkit</h3><p>56 free web utilities that run in your browser.</p><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Cloudflare</span><br><a href="https://toolkit.sudorogue.online">Open toolkit →</a></article>
+    <article class="card"><h3>🍿 WatchTogether</h3><p>Two people, one video, in sync, with video calls.</p><span class="tag">Node.js</span><span class="tag">Socket.io</span><span class="tag">WebRTC</span></article>
+    <article class="card"><h3>💬 PrivateChat</h3><p>DM-style chat with replies, voice notes and reactions.</p><span class="tag">Web</span></article>
+    <article class="card"><h3>🌌 JumpMotion</h3><p>Video live wallpapers for Android.</p><span class="tag">Android</span></article>
+    <article class="card"><h3>👁️ ANOMALY INC.</h3><p>Scan, research and sell anomalies. Prototype stage.</p><span class="tag">Roblox</span><span class="tag">Luau</span></article>
+  </div>
+</section>
+
+<section>
+  <h2>&gt; cat stack.txt</h2>
+  <div id="stack"></div>
+</section>
+
+<section>
+  <h2>&gt; neofetch</h2>
+  <pre>OS       Fedora Linux
+Desktop  GNOME / Hyprland, purple with a torii and Fuji wallpaper
+Quest    Building real fundamentals, one stuck bug at a time</pre>
+</section>
+
+<footer>
+  <a class="btn" href="https://github.com/sudojumpanime">GitHub</a>
+  <p style="margin-top:24px"><button id="sudo">$ sudo cat /root/secret</button></p>
+  <p id="secret" class="mono" role="status"></p>
+</footer>
+</main>
+<script>
+"JavaScript,Node.js,Express,MongoDB,HTML,CSS,Kotlin,Lua,Cloudflare,Vercel,Git,Linux".split(",").forEach(s=>{
+  const t=document.createElement("span");t.className="tag";t.textContent=s;document.getElementById("stack").append(t);
+});
+const el=document.getElementById("typed");
+const lines=["self-taught solo developer","$ sudo make ideas real","zero budget. full send."];
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=lines[0]}
+else{
+  let l=0,i=0,d=1;
+  (function type(){
+    i+=d;el.textContent=lines[l].slice(0,i);
+    let wait=d>0?70:35;
+    if(i===lines[l].length){d=-1;wait=1600}
+    else if(i===0){d=1;l=(l+1)%lines.length}
+    setTimeout(type,wait);
+  })();
+}
+document.getElementById("sudo").onclick=()=>{
+  document.getElementById("secret").textContent="Access granted. You're the curious type. Rogues like that.";
+};
+</script>
+</body>
+</html>
